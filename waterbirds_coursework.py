@@ -1,6 +1,3 @@
-# ══════════════════════════════════════════════════════════
-# waterbirds_coursework.py — с подробными комментариями
-# ══════════════════════════════════════════════════════════
 import os, random, time, json, zipfile
 from pathlib import Path
 from collections import defaultdict
@@ -107,7 +104,7 @@ assert (len(train_data), len(val_data), len(test_data)) == (4795, 1199, 5794), \
 log("Размеры split: OK")
 
 # ══════════════════════════════════════════════════════════
-# ЭТАП 1: ПРЕОБРАЗОВАНИЯ И ЗАГРУЗЧИКИ ДАННЫХ (ТУТ РАЗНИЦА ERM И BALANCED)
+# ЭТАП 1: ПРЕОБРАЗОВАНИЯ И ЗАГРУЗЧИКИ ДАННЫХ
 # ══════════════════════════════════════════════════════════
 def make_train_tf(strong=False):
     if strong: # Для strong augmentation (в экспериментах с регуляризацией)
@@ -136,8 +133,7 @@ pin = torch.cuda.is_available()
 
 def make_train_loader(mode, seed):
     """
-    ЗДЕСЬ ОТЛИЧАЕТСЯ BALANCED ОТ ERM.
-    Если mode='balanced', мы создаем WeightedRandomSampler.
+    Если mode='balanced', создаем WeightedRandomSampler.
     Если mode='erm' или 'dro', используется обычный shuffle.
     """
     g = torch.Generator(); g.manual_seed(seed)
@@ -240,7 +236,7 @@ CFG_KEYS = ["mode", "wd", "seed", "regularizer", "dropout_p", "noise_std",
             "augmentation", "patience", "batch_size", "lr", "momentum", "epochs", "dro_eta"]
 
 # ══════════════════════════════════════════════════════════
-# ЭТАП 4: УНИВЕРСАЛЬНАЯ ФУНКЦИЯ ОБУЧЕНИЯ (ОБУЧАЮТСЯ ВСЕ)
+# ЭТАП 4: ФУНКЦИЯ ОБУЧЕНИЯ (ОБУЧАЮТСЯ ВСЕ МЕТОДЫ)
 # ══════════════════════════════════════════════════════════
 def train_model(mode, wd, seed, regularizer="none", run_name=""):
     set_seed(seed)
@@ -369,13 +365,13 @@ def test_state(r, state_key="best_worst_state", with_wilds=True):
     return {k: v for k, v in out.items() if k not in ("preds", "targets", "groups", "metadata")}
 
 # ══════════════════════════════════════════════════════════
-# ЧАСТЬ 1: GRID SEARCH (ОБУЧАЮТСЯ ВСЕ ТРИ МЕТОДА)
+# ЧАСТЬ 1: GRID SEARCH (ОБУЧАЮТСЯ ВСЕ МЕТОДЫ)
 # ══════════════════════════════════════════════════════════
 log("\n" + "=" * 70)
 log("PART 1: Grid search")
 log("=" * 70)
 grid = []
-# ВОТ ЗДЕСЬ ЦИКЛ ПО ВСЕМ ТРЕМ МЕТОДАМ ERM, Balanced, DRO обучаются по очереди.
+# цикл по трем методам ERM, Balanced, DRO обучаются по очереди.
 for mode in ["erm", "balanced", "dro"]:
     for wd in WEIGHT_DECAYS:
         # Вызывается один и тот же train_model, но с разным mode
@@ -604,7 +600,7 @@ plt.savefig(FIG_DIR / "fig2_methods_bars.png", dpi=150)
 plt.close()
 log("fig2_methods_bars.png")
 
-# ─── FIG 3: Столбики регуляризаций (без Ensemble) ───
+# ─── FIG 3: Столбики регуляризаций ───
 reg_plot_df = reg_df[reg_df["method"] != "Ensemble"].copy()
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 for ax, col, title in zip(axes, ["val_worst", "test_worst"],

@@ -44,7 +44,11 @@ figures/ — 7 графиков (кривые, диаграммы, пример�
 
 03_regularization.csv — сравнение регуляризаторов
 
-04_group_counts.csv, 05_group_accuracies.csv, 06_history.csv
+04_group_counts.csv 
+
+05_group_accuracies.csv
+
+06_history.csv
 
 results.xlsx — все таблицы в одном файле
 
