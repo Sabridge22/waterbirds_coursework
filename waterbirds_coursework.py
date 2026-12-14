@@ -485,6 +485,26 @@ log("=" * 70)
 for r in core_runs:
     r["test_worst_sel"] = test_state(r, "best_worst_state", with_wilds=True)
     r["test_avg_sel"] = test_state(r, "best_avg_state", with_wilds=False)
+# Результаты каждого отдельного seed
+seed_rows = []
+
+for r in core_runs:
+    test = r["test_worst_sel"]
+
+    seed_rows.append({
+        "Method": r["config"]["mode"],
+        "Seed": r["config"]["seed"],
+        "Val worst": r["best_worst"],
+        "Test worst": test["worst"],
+        "Test average": test["avg"],
+        "Landbird/land": test["group_accs"][0],
+        "Landbird/water": test["group_accs"][1],
+        "Waterbird/land": test["group_accs"][2],
+        "Waterbird/water": test["group_accs"][3]
+    })
+
+seed_df = pd.DataFrame(seed_rows)
+display(seed_df.sort_values(["Method", "Seed"]).round(4))
 for reg in REGULARIZERS:
     for r in reg_runs[reg]:
         r["test_worst_sel"] = test_state(r, "best_worst_state", with_wilds=True)
